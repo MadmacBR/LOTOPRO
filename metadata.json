@@ -1,0 +1,8 @@
+{
+  "name": "Analisador Lotofácil Pro",
+  "description": "Plataforma de análise estatística, fechamentos de dezenas combinatórias, exportação e sugestão inteligente de jogos com IA para a Lotofácil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

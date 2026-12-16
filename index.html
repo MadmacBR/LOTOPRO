@@ -4,6 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lotofácil Pro Analytics | Análise Combinatória & IA</title>
+    <script>
+      // Prevent TypeError from read-only window.fetch getter in sandboxed environments
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          if (originalFetch) {
+            var desc = Object.getOwnPropertyDescriptor(window, 'fetch') || Object.getOwnPropertyDescriptor(Object.getPrototypeOf(window), 'fetch');
+            if (!desc || desc.configurable !== false) {
+              var currentFetch = originalFetch;
+              Object.defineProperty(window, 'fetch', {
+                get: function() { return currentFetch; },
+                set: function(val) { currentFetch = val; },
+                configurable: true,
+                enumerable: true
+              });
+            }
+          }
+          
+          if (typeof globalThis !== 'undefined' && globalThis && globalThis !== window && globalThis.fetch) {
+            var descGlobal = Object.getOwnPropertyDescriptor(globalThis, 'fetch') || Object.getOwnPropertyDescriptor(Object.getPrototypeOf(globalThis), 'fetch');
+            if (!descGlobal || descGlobal.configurable !== false) {
+              var currentFetchGlobal = globalThis.fetch;
+              Object.defineProperty(globalThis, 'fetch', {
+                get: function() { return currentFetchGlobal; },
+                set: function(val) { currentFetchGlobal = val; },
+                configurable: true,
+                enumerable: true
+              });
+            }
+          }
+        } catch (e) {
+          console.warn("Unable to patch window.fetch for write support:", e);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
